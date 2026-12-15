@@ -1,0 +1,1 @@
+Portfolio prototype v0.2. Open index.html in a browser, or upload this folder to static hosting. No build step. All article/domain content is illustrative. Google Fonts requires internet. Resume and contact details are placeholders. All pages noindex. No CMS or tagging.
