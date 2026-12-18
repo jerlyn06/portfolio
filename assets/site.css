@@ -121,9 +121,39 @@ h1 [lang=ta] {
   letter-spacing:0;
   font-size:.91em
 }
-.slash {
-  font-weight:400;
-  color:var(--muted)
+.name-flip {
+  display:inline-grid;
+  grid-template-areas:"name"
+}
+.name-flip > span {
+  grid-area:name;
+  justify-self:start;
+  opacity:0;
+  transition:opacity 900ms ease-in-out,transform 900ms cubic-bezier(.22,1,.36,1)
+}
+.name-flip > [lang=en] {
+  opacity:1;
+  transform:translateY(0)
+}
+.name-flip > [lang=ta] {
+  opacity:0;
+  transform:translateY(.35em)
+}
+.name-flip[data-active-language=en] > [lang=ta] {
+  opacity:0;
+  transform:translateY(.35em)
+}
+.name-flip[data-active-language=en] > [lang=en] {
+  opacity:1;
+  transform:translateY(0)
+}
+.name-flip[data-active-language=ta] > [lang=en] {
+  opacity:0;
+  transform:translateY(-.35em)
+}
+.name-flip[data-active-language=ta] > [lang=ta] {
+  opacity:1;
+  transform:translateY(0)
 }
 .designation {
   margin-top:10px;
@@ -275,9 +305,6 @@ summary {
     gap:0;
     font-size:34px
   }
-  .slash {
-    display:none
-  }
   .identity {
     padding:32px 0
   }
@@ -299,6 +326,15 @@ summary {
 @media(prefers-reduced-motion:reduce) {
   .mark {
     animation:none
+  }
+  .name-flip > span {
+    transition:none
+  }
+  .name-flip[data-active-language] > [lang=en] {
+    opacity:1
+  }
+  .name-flip[data-active-language] > [lang=ta] {
+    opacity:0
   }
 }
 nav a[aria-current=page] {
