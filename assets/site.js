@@ -9,8 +9,8 @@ try {
 document.addEventListener('DOMContentLoaded', () => {
   const themeButton = document.getElementById('theme');
   const menuButton = document.getElementById('menu');
+  const animationButton = document.getElementById('animation-toggle');
   const nav = document.getElementById('nav');
-  const nameFlip = document.querySelector('.name-flip');
 
   function syncThemeButton() {
     const dark = root.dataset.theme === 'dark';
@@ -31,6 +31,16 @@ document.addEventListener('DOMContentLoaded', () => {
     syncThemeButton();
   });
 
+  animationButton.addEventListener('click', () => {
+    const paused = root.classList.toggle('animations-paused');
+    animationButton.textContent = paused ? 'Resume' : 'Pause';
+    animationButton.setAttribute('aria-pressed', String(paused));
+    animationButton.setAttribute(
+      'aria-label',
+      paused ? 'Resume animations' : 'Pause animations',
+    );
+  });
+
   menuButton.addEventListener('click', () => {
     menuButton.setAttribute(
       'aria-expanded',
@@ -42,30 +52,4 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
   });
-
-  if (nameFlip) {
-    const prefersReducedMotion = matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    );
-    let activeLanguage = 'en';
-    let rotationTimer;
-
-    function syncNameRotation() {
-      window.clearInterval(rotationTimer);
-      activeLanguage = 'en';
-      nameFlip.dataset.activeLanguage = activeLanguage;
-
-      if (prefersReducedMotion.matches) {
-        return;
-      }
-
-      rotationTimer = window.setInterval(() => {
-        activeLanguage = activeLanguage === 'en' ? 'ta' : 'en';
-        nameFlip.dataset.activeLanguage = activeLanguage;
-      }, 4000);
-    }
-
-    syncNameRotation();
-    prefersReducedMotion.addEventListener('change', syncNameRotation);
-  }
 });

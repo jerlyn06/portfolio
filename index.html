@@ -4,8 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Portfolio — Jerlyn Sally</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='6' y='47' font-size='44' fill='%239BBBD7'%3Eஜெ%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;700&family=IBM+Plex+Mono&display=swap">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='6' y='47' font-size='44' fill='%234D5636'%3Eஜெ%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js"></script>
   </head>
@@ -20,14 +19,15 @@
           <a href="index.html#about">About</a>
           <a href="resume.html">Resume</a>
         </nav>
+        <button id="animation-toggle" class="animation-toggle" aria-label="Pause animations" aria-pressed="false">Pause</button>
         <button id="theme" aria-label="Switch colour theme">☾</button>
         <button class="menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       </header>
       <main id="main">
         <section class="identity">
-          <h1 class="name-flip" aria-label="Jerlyn Sally">
-            <span lang="en" aria-hidden="true">Jerlyn Sally</span>
-            <span lang="ta" aria-hidden="true">ஜெர்லின் சேலி</span>
+          <h1 class="name-cycle" aria-label="Jerlyn Sally / ஜெர்லின் சேலி">
+            <span class="name-en" lang="en" aria-hidden="true">Jerlyn Sally</span>
+            <span class="name-ta" lang="ta" aria-hidden="true">ஜெர்லின் சேலி</span>
           </h1>
           <p class="designation">Technical Program Management</p>
         </section>
@@ -38,14 +38,13 @@
           </div>
           <div class="topics">
             <strong>Areas of interest</strong>
-            <div class="tags">
-              <span>Systems thinking</span>
-              <span>Engineering strategy</span>
-              <span>Technical judgment</span>
-              <span>Managing ambiguity</span>
-              <span>Software delivery</span>
-              <span>AI-assisted development</span>
-            </div>
+            <p class="interests">
+              Systems thinking <span aria-hidden="true">·</span> Engineering strategy
+              <span aria-hidden="true">·</span> Technical judgment
+              <span aria-hidden="true">·</span> Managing ambiguity
+              <span aria-hidden="true">·</span> Software delivery
+              <span aria-hidden="true">·</span> AI-assisted development
+            </p>
           </div>
           <article class="article">
             <span class="date">2026.11</span>
@@ -79,26 +78,23 @@
           </div>
           <div class="domains">
             <div class="domain">
-              <span class="date">01</span>
               <h3>Cloud infrastructure</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="domain-1.html">Explore ↗</a>
             </div>
             <div class="domain">
-              <span class="date">02</span>
               <h3>Distributed systems</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="domain-2.html">Explore ↗</a>
             </div>
             <div class="domain">
-              <span class="date">03</span>
               <h3>Technical production</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="domain-3.html">Explore ↗</a>
             </div>
           </div>
         </section>
-        <section>
+        <section class="contributions">
           <div class="sectionhead">
             <h2>Speaking &amp; contributions</h2>
           </div>
