@@ -23,6 +23,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncThemeButton();
 
+  function syncMenuButton() {
+    const expanded = nav.classList.contains('open');
+    menuButton.setAttribute('aria-expanded', String(expanded));
+    menuButton.setAttribute(
+      'aria-label',
+      expanded ? 'Close navigation' : 'Open navigation',
+    );
+  }
+
+  syncMenuButton();
+
   themeButton.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try {
@@ -32,14 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   menuButton.addEventListener('click', () => {
-    menuButton.setAttribute(
-      'aria-expanded',
-      String(nav.classList.toggle('open')),
-    );
+    nav.classList.toggle('open');
+    syncMenuButton();
   });
 
   nav.addEventListener('click', () => {
     nav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
+    syncMenuButton();
   });
 });
