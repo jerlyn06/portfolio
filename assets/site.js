@@ -1,10 +1,22 @@
 const root = document.documentElement;
+const animationPreferenceKey = 'portfolio-animations-paused';
 
 try {
   root.dataset.theme =
     localStorage.getItem('portfolio-theme') ||
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 } catch {}
+
+try {
+  root.classList.toggle(
+    'animations-paused',
+    localStorage.getItem(animationPreferenceKey) === 'true',
+  );
+} catch (error) {
+  console.warn('Unable to restore the animation preference.', error);
+}
+
+root.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
   const themeButton = document.getElementById('theme');
@@ -23,6 +35,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncThemeButton();
 
+  function syncAnimationButton() {
+    const paused = root.classList.contains('animations-paused');
+    animationButton.textContent = paused ? 'Resume' : 'Pause';
+    animationButton.setAttribute(
+      'aria-label',
+      paused ? 'Resume animations' : 'Pause animations',
+    );
+  }
+
+  syncAnimationButton();
+
   themeButton.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try {
@@ -33,12 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   animationButton.addEventListener('click', () => {
     const paused = root.classList.toggle('animations-paused');
-    animationButton.textContent = paused ? 'Resume' : 'Pause';
-    animationButton.setAttribute('aria-pressed', String(paused));
-    animationButton.setAttribute(
-      'aria-label',
-      paused ? 'Resume animations' : 'Pause animations',
-    );
+    try {
+      localStorage.setItem(animationPreferenceKey, String(paused));
+    } catch (error) {
+      console.warn('Unable to save the animation preference.', error);
+    }
+    syncAnimationButton();
   });
 
   menuButton.addEventListener('click', () => {
