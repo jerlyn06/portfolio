@@ -1,22 +1,60 @@
+@font-face {
+  font-family:"IBM Plex Sans";
+  font-style:normal;
+  font-weight:400 600;
+  font-display:swap;
+  src:url("fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face {
+  font-family:"IBM Plex Mono";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/ibm-plex-mono-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face {
+  font-family:"Noto Sans Tamil";
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url("fonts/noto-sans-tamil-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face {
+  font-family:"Noto Sans Tamil";
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url("fonts/noto-sans-tamil-tamil.woff2") format("woff2");
+  unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC
+}
 :root {
   color-scheme:light;
   --bg:#F9F9F7;
-  --heading:#17191C;
-  --text:#30343A;
-  --muted:#555D65;
-  --line:#D7DCE1;
-  --blue:#355D80;
-  --tag:#E9EDF0
+  --text-primary:#191919;
+  --text-secondary:#51534B;
+  --border:#DEDFD7;
+  --accent-primary:#4D5636;
+  --accent-secondary:#858E51;
+  --accent-highlight:#D1D978;
+  --monogram-start:#4D5636;
+  --monogram-mid:#727C44;
+  --monogram-end:#858E51
 }
 :root[data-theme=dark] {
   color-scheme:dark;
-  --bg:#17191C;
-  --heading:#E9EDF1;
-  --text:#D4DAE0;
-  --muted:#A2ABB4;
-  --line:#343A41;
-  --blue:#9BBBD7;
-  --tag:#252B32
+  --bg:#191B19;
+  --text-primary:#EEEFE9;
+  --text-secondary:#AEB1A5;
+  --border:#363931;
+  --accent-primary:#D1D978;
+  --accent-secondary:#858E51;
+  --accent-highlight:#B5C06D;
+  --monogram-start:#D1D978;
+  --monogram-mid:#858E51;
+  --monogram-end:#B5C06D
 }
 * {
   box-sizing:border-box
@@ -24,8 +62,8 @@
 body {
   margin:0;
   background:var(--bg);
-  color:var(--text);
-  font:400 16px/1.55 Inter,Arial,sans-serif
+  color:var(--text-primary);
+  font:400 16px/1.55 "IBM Plex Sans",Arial,sans-serif
 }
 .wrap {
   max-width:1120px;
@@ -37,52 +75,58 @@ header {
   align-items:center;
   gap:28px;
   min-height:80px;
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--border)
 }
 .mark {
-  font:700 32px/1.5 'Noto Sans Tamil',sans-serif;
-  color:#9BBBD7;
+  font:600 32px/1.5 "Noto Sans Tamil",sans-serif;
+  color:var(--monogram-start);
   margin-right:auto;
-  animation:blues 6s linear infinite;
+  animation:monogramCycle 12s ease-in-out infinite;
   text-decoration:none
 }
-@keyframes blues {
+@keyframes monogramCycle {
   0%,100% {
-    color:#9BBBD7
-  }
-  20% {
-    color:#355D80
+    color:var(--monogram-start)
   }
   40% {
-    color:#587D9C
+    color:var(--monogram-mid)
   }
-  60% {
-    color:#7FA3C2
-  }
-  80% {
-    color:#9BBBD7
+  70% {
+    color:var(--monogram-end)
   }
 }
 nav {
   display:flex;
   align-items:center;
-  gap:28px
+  gap:24px
 }
 nav a {
-  color:var(--heading);
+  color:var(--text-primary);
   font-size:14px;
+  font-weight:500;
   text-decoration:none
 }
 a {
-  color:var(--blue);
+  color:var(--accent-primary);
   text-underline-offset:3px
 }
 a:hover {
   text-decoration:underline
 }
+.arrow-icon {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  vertical-align:-.15em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
 button {
   font:inherit;
-  color:var(--heading);
+  color:var(--text-primary);
   background:none;
   border:0;
   cursor:pointer;
@@ -90,18 +134,93 @@ button {
   min-height:44px
 }
 button:focus-visible,a:focus-visible,summary:focus-visible {
-  outline:2px solid var(--blue);
+  outline:2px solid var(--accent-primary);
   outline-offset:4px
 }
 .menu {
   display:none
 }
+html:not(.js) #theme,
+html:not(.js) .animation-toggle {
+  display:none
+}
+.animation-toggle {
+  padding:0 4px;
+  color:var(--text-secondary);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap
+}
+.animation-toggle:hover {
+  color:var(--accent-primary);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
 section {
   padding:36px 0;
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--border)
 }
 .identity {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   padding:56px 0 48px
+}
+.identity-content {
+  position:relative;
+  z-index:1
+}
+.madras-weave {
+  display:none;
+  position:absolute;
+  top:8px;
+  right:0;
+  bottom:8px;
+  width:65%;
+  z-index:0;
+  pointer-events:none;
+  user-select:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.27) 28%,#000 69%,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.27) 28%,#000 69%,#000 100%)
+}
+.madras-weave__grid {
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      #191919B8 0 32px,
+      #858E5150 32px 64px,
+      #D1D978B0 64px 80px,
+      #4D5636B0 80px 112px,
+      #191919D0 112px 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #191919 0 32px,
+      #858E51 32px 64px,
+      #D1D978 64px 80px,
+      #4D5636 80px 112px,
+      #191919 112px 128px
+    );
+  -webkit-mask-image:
+    repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 16px),
+    repeating-linear-gradient(0deg,#000 0 14px,transparent 14px 16px);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 16px),
+    repeating-linear-gradient(0deg,#000 0 14px,transparent 14px 16px);
+  mask-composite:intersect
+}
+@supports (mask-image:linear-gradient(to right,transparent,#000)) and (mask-composite:intersect) {
+  .madras-weave {
+    display:block
+  }
+}
+@supports (-webkit-mask-image:linear-gradient(to right,transparent,#000)) and (-webkit-mask-composite:source-in) {
+  .madras-weave {
+    display:block
+  }
 }
 h1,h2,h3,p {
   margin:0
@@ -111,53 +230,66 @@ h1 {
   align-items:baseline;
   gap:18px;
   font-size:clamp(28px,4.2vw,48px);
-  font-weight:700;
+  font-weight:600;
   line-height:1.45;
-  letter-spacing:-.035em;
-  color:var(--heading)
+  letter-spacing:-.02em;
+  color:var(--text-primary)
 }
-h1 [lang=ta] {
-  font-family:'Noto Sans Tamil',sans-serif;
-  letter-spacing:0;
-  font-size:.91em
+.name-cycle {
+  display:grid;
+  grid-template-areas:"name";
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  width:100%;
+  max-width:100%;
+  min-width:0
 }
-.name-flip {
-  display:inline-grid;
-  grid-template-areas:"name"
+.name-cycle > span {
+  grid-area:1 / 1;
+  max-width:100%;
+  min-width:0;
+  overflow-wrap:anywhere
 }
-.name-flip > span {
-  grid-area:name;
-  justify-self:start;
-  opacity:0;
-  transition:opacity 900ms ease-in-out,transform 900ms cubic-bezier(.22,1,.36,1)
-}
-.name-flip > [lang=en] {
+.name-en {
+  font-family:"IBM Plex Sans",Arial,sans-serif;
+  font-weight:600;
   opacity:1;
-  transform:translateY(0)
+  animation:nameEnglish 14s ease-in-out infinite
 }
-.name-flip > [lang=ta] {
+.name-ta {
+  font-family:"Noto Sans Tamil",sans-serif;
+  font-size:.91em;
+  font-weight:600;
+  letter-spacing:normal;
+  line-height:1.5;
   opacity:0;
-  transform:translateY(.35em)
+  animation:nameTamil 14s ease-in-out infinite
 }
-.name-flip[data-active-language=en] > [lang=ta] {
-  opacity:0;
-  transform:translateY(.35em)
+@keyframes nameEnglish {
+  0%,39% {
+    opacity:1
+  }
+  46%,92% {
+    opacity:0
+  }
+  100% {
+    opacity:1
+  }
 }
-.name-flip[data-active-language=en] > [lang=en] {
-  opacity:1;
-  transform:translateY(0)
-}
-.name-flip[data-active-language=ta] > [lang=en] {
-  opacity:0;
-  transform:translateY(-.35em)
-}
-.name-flip[data-active-language=ta] > [lang=ta] {
-  opacity:1;
-  transform:translateY(0)
+@keyframes nameTamil {
+  0%,46% {
+    opacity:0
+  }
+  53%,85% {
+    opacity:1
+  }
+  92%,100% {
+    opacity:0
+  }
 }
 .designation {
   margin-top:10px;
-  color:var(--muted);
+  color:var(--text-secondary);
   font-size:16px
 }
 .sectionhead {
@@ -170,13 +302,13 @@ h1 [lang=ta] {
 h2 {
   font-size:20px;
   font-weight:600;
-  color:var(--heading);
-  letter-spacing:-.025em
+  color:var(--text-primary);
+  letter-spacing:-.015em
 }
 h3 {
   font-size:16px;
   font-weight:600;
-  color:var(--heading)
+  color:var(--text-primary)
 }
 .link {
   font-size:13px;
@@ -190,24 +322,23 @@ h3 {
   font-size:13px;
   margin-bottom:8px
 }
-.tags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px
+.interests {
+  color:var(--text-secondary);
+  font-size:13px;
+  line-height:1.8
 }
-.tags span {
-  background:var(--tag);
-  padding:4px 9px;
-  border-radius:2px;
-  font-size:12px;
-  color:var(--text)
+.contributions {
+  border-top:1px solid var(--accent-secondary)
+}
+.contributions .speaking {
+  padding-top:4px
 }
 .article {
   display:grid;
   grid-template-columns:88px minmax(0,1fr) 20px;
   gap:16px;
   padding:20px 0;
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--border);
   align-items:baseline
 }
 .article:last-child {
@@ -215,10 +346,10 @@ h3 {
 }
 .date {
   font:12px/1.5 'IBM Plex Mono',monospace;
-  color:var(--muted)
+  color:var(--text-secondary)
 }
 p {
-  color:var(--muted);
+  color:var(--text-secondary);
   font-size:14px;
   margin-top:5px
 }
@@ -228,7 +359,7 @@ p {
   gap:28px
 }
 .domain {
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--border);
   padding-top:14px
 }
 .domain h3 {
@@ -246,7 +377,7 @@ p {
 }
 footer {
   padding:24px 0;
-  color:var(--muted);
+  color:var(--text-secondary);
   font-size:12px;
   flex-wrap:wrap
 }
@@ -260,7 +391,7 @@ details {
 }
 summary {
   cursor:pointer;
-  color:var(--blue)
+  color:var(--accent-primary)
 }
 .skip {
   position:absolute;
@@ -278,13 +409,26 @@ summary {
   }
   header {
     min-height:64px;
-    gap:8px;
-    position:relative
+    gap:6px;
+    position:relative;
+    flex-wrap:wrap
   }
   nav {
-    display:none
+    display:flex;
+    order:1;
+    flex:0 0 100%;
+    flex-wrap:wrap;
+    padding:12px 0;
+    gap:12px 16px;
+    border-top:1px solid var(--border)
   }
-  nav.open {
+  html.js nav {
+    display:none;
+    flex-basis:auto;
+    padding:16px 0;
+    border-top:0
+  }
+  html.js nav.open {
     display:flex;
     position:absolute;
     top:64px;
@@ -292,21 +436,30 @@ summary {
     right:0;
     background:var(--bg);
     padding:16px 0;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid var(--border);
     flex-wrap:wrap;
     z-index:2;
-    gap:20px
+    gap:16px
   }
-  .menu {
+  html.js .menu {
     display:block
   }
   h1 {
-    flex-direction:column;
     gap:0;
     font-size:34px
   }
+  .animation-toggle {
+    min-width:56px;
+    padding:0 6px
+  }
   .identity {
-    padding:32px 0
+    padding:32px 0 56px
+  }
+  .madras-weave {
+    top:auto;
+    bottom:8px;
+    width:100%;
+    height:32px
   }
   .domains {
     grid-template-columns:1fr;
@@ -323,22 +476,43 @@ summary {
     padding:28px 0
   }
 }
+@media(min-width:761px) and (max-width:1100px) {
+  .madras-weave {
+    width:25%
+  }
+}
 @media(prefers-reduced-motion:reduce) {
-  .mark {
+  .animation-toggle {
+    display:none
+  }
+  .mark,
+  .name-en,
+  .name-ta {
     animation:none
   }
-  .name-flip > span {
-    transition:none
-  }
-  .name-flip[data-active-language] > [lang=en] {
+  .name-en {
     opacity:1
   }
-  .name-flip[data-active-language] > [lang=ta] {
+  .name-ta {
     opacity:0
   }
 }
+html.animations-paused .mark,
+html.animations-paused .name-en,
+html.animations-paused .name-ta {
+  animation:none
+}
+html.animations-paused .mark {
+  color:var(--monogram-start)
+}
+html.animations-paused .name-en {
+  opacity:1
+}
+html.animations-paused .name-ta {
+  opacity:0
+}
 nav a[aria-current=page] {
-  color:var(--blue);
+  color:var(--accent-primary);
   text-decoration:underline;
   text-underline-offset:6px
 }
@@ -350,10 +524,10 @@ nav a[aria-current=page] {
   grid-template-columns:minmax(180px,1fr) minmax(0,2.35fr);
   gap:56px;
   padding:40px 0 60px;
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--border)
 }
 .inner aside {
-  border-right:1px solid var(--line);
+  border-right:1px solid var(--border);
   padding-right:28px
 }
 .inner h1 {
@@ -370,11 +544,11 @@ nav a[aria-current=page] {
   gap:8px;
   flex-wrap:wrap;
   font-size:12px;
-  color:var(--muted);
+  color:var(--text-secondary);
   padding-top:24px
 }
 .crumb a {
-  color:var(--blue)
+  color:var(--accent-primary)
 }
 .inner section {
   padding:24px 0
@@ -389,21 +563,20 @@ nav a[aria-current=page] {
   grid-template-columns:76px minmax(0,1fr) 18px
 }
 .article h3 a,.domain h3 a {
-  color:var(--heading);
+  color:var(--text-primary);
   text-decoration:none
 }
 .article h3 a:hover,.domain h3 a:hover {
   text-decoration:underline
 }
 .indexrow {
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--border);
   padding:24px 0;
   display:grid;
-  grid-template-columns:42px minmax(0,1fr) 20px;
-  gap:14px
+  grid-template-columns:minmax(0,1fr)
 }
 .indexrow h3 a {
-  color:var(--heading);
+  color:var(--text-primary);
   text-decoration:none
 }
 .indexrow h3 a:hover {
@@ -414,13 +587,13 @@ nav a[aria-current=page] {
 }
 .count {
   font:12px 'IBM Plex Mono',monospace;
-  color:var(--muted);
+  color:var(--text-secondary);
   margin:12px 0 24px
 }
 .prose p {
   font-size:16px;
   line-height:1.7;
-  color:var(--text);
+  color:var(--text-primary);
   margin:12px 0;
   max-width:70ch
 }
@@ -444,7 +617,7 @@ nav a[aria-current=page] {
 }
 .placeholder {
   font-size:12px;
-  color:var(--muted)
+  color:var(--text-secondary)
 }
 @media(max-width:760px) {
   .inner {
@@ -454,7 +627,7 @@ nav a[aria-current=page] {
   }
   .inner aside {
     border-right:0;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid var(--border);
     padding:0 0 20px
   }
   .inner h1 {
@@ -472,10 +645,5 @@ nav a[aria-current=page] {
   }
   .crumb {
     padding-top:16px
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  .mark {
-    animation:none
   }
 }
