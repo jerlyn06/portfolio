@@ -140,21 +140,29 @@ button:focus-visible,a:focus-visible,summary:focus-visible {
 .menu {
   display:none
 }
-html:not(.js) #theme,
-html:not(.js) .animation-toggle {
+html:not(.js) #theme {
   display:none
 }
-.animation-toggle {
-  padding:0 4px;
-  color:var(--text-secondary);
-  font-size:12px;
-  font-weight:500;
-  white-space:nowrap
+#theme {
+  display:grid;
+  place-items:center
 }
-.animation-toggle:hover {
-  color:var(--accent-primary);
-  text-decoration:underline;
-  text-underline-offset:3px
+.theme-icon {
+  display:block;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.theme-icon-sun,
+:root[data-theme=dark] .theme-icon-moon {
+  display:none
+}
+:root[data-theme=dark] .theme-icon-sun {
+  display:block
 }
 section {
   padding:36px 0;
@@ -448,10 +456,6 @@ summary {
     gap:0;
     font-size:34px
   }
-  .animation-toggle {
-    min-width:56px;
-    padding:0 6px
-  }
   .identity {
     padding:32px 0 56px
   }
@@ -482,9 +486,6 @@ summary {
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .animation-toggle {
-    display:none
-  }
   .mark,
   .name-en,
   .name-ta {
@@ -496,20 +497,6 @@ summary {
   .name-ta {
     opacity:0
   }
-}
-html.animations-paused .mark,
-html.animations-paused .name-en,
-html.animations-paused .name-ta {
-  animation:none
-}
-html.animations-paused .mark {
-  color:var(--monogram-start)
-}
-html.animations-paused .name-en {
-  opacity:1
-}
-html.animations-paused .name-ta {
-  opacity:0
 }
 nav a[aria-current=page] {
   color:var(--accent-primary);
