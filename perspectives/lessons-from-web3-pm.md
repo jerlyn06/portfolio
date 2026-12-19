@@ -1,5 +1,3 @@
-# Lessons from a Web3 PM: When ‘Move Fast And Break Things’ Stop Working
-
 When you manage a blockchain project, you solve several hard problems - and they’re not always technical.
 
 On the surface, it seems like just another project management role - the project gets staffed, work gets broken down into individual workstreams for execution, and you monitor progress and ensure a successful project delivery.

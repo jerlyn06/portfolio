@@ -1,5 +1,3 @@
-# Responsible Delivery: Who owns the outcome when no one wrote the code
-
 More software engineering teams around the world are now using AI to ship code to production.
 
 Delivery managers are less constrained by developer headcount when pushing features live, and small teams using AI-assisted workflows are now able to ship complex code to production within a sprint or two. Before the prevalent use of AI, when key stakeholders would try to add scope to the current sprint, Project Managers (PMs) pushed back, explaining the impact on delivery timelines and highlighting delivery capacity. Now, stakeholders say: “Just do it with AI, here, let me get you more tokens.”

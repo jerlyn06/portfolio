@@ -1,5 +1,3 @@
-# Intentional Engineering: The long-term strategy to grind less while delivering more
-
 For a huge part of my life, I’ve been the one actively seeking mentors and reading up on advice. Suddenly, I find myself in the hot seat, being peppered with questions from students about to graduate and early-career professionals looking for jobs, “What do I do?”
 
 I realised, in the middle of talking with a neighbour’s daughter who asked me this question, that almost every time I’ve answered it over the last month or so, the common theme has been a philosophy and strategy I have unconsciously used throughout my career. It has served as a grounding principle to frame my mindset in the middle of uncertainty. It’s what I introduce in this article as ‘Intentional Engineering’, and most importantly, it works for both engineering projects and careers.

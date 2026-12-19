@@ -3,7 +3,7 @@
     "slug": "intentional-engineering",
     "title": "Intentional Engineering: A Guide To Do Less And Deliver More",
     "date": "2026-12-06",
-    "summary": "A guide to help engineers and engineering leaders focus on the right things, do less, and deliver more value to their teams and organizations.",
+    "summary": "A guide to help engineers focus on the right things, do less, and deliver more value to their teams and careers.",
     "tags": ["engineering", "software delivery", "productivity", "leadership"]
   },
     {
@@ -16,15 +16,15 @@
     {
         "slug": "responsible-delivery",
         "title": "Responsible Delivery: Who owns the outcome when no one wrote the code?",
-        "date": "2026-09-07",
-        "summary": "A PM playbook on how to ensure accountability and responsibility for the outcomes introduced by coding agents.",
+        "date": "2026-09-18",
+        "summary": "A PM playbook on how to ensure accountability and responsibility for code written by AI agents.",
         "tags": ["engineering", "decision making", "software development"]
     },
     {
         "slug": "lessons-from-web3-pm",
         "title": "Lessons From a Web3 PM: When 'Move Fast and Break Things' is a Bad Idea",
-        "date": "2026-09-18",
-        "summary": "Lessons from managing a large-scale web3 product delivery, and how to avoid the pitfalls of 'move fast and break things' in a decentralized environment.",
+        "date": "2026-09-07",
+        "summary": "How to avoid the pitfalls of 'move fast and break things' in a decentralized environment.",
         "tags": ["engineering", "decision making", "software development"]
     }
 ]

@@ -94,6 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const perspectiveIndexUrl = new URL('perspectives/index.json', document.baseURI);
 const perspectiveSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const perspectiveMonthNames = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
 
 async function loadPerspectives() {
   const response = await fetch(perspectiveIndexUrl);
@@ -162,6 +166,11 @@ function isIsoDate(value) {
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
 
+function formatPerspectiveDate(value) {
+  const [year, month, day] = value.split('-');
+  return `${day}-${perspectiveMonthNames[Number(month) - 1]}-${year.slice(-2)}`;
+}
+
 function renderPerspectiveList(container, perspectives) {
   if (!perspectives.length) {
     showPerspectiveMessage(container, 'No perspectives published yet.');
@@ -176,7 +185,7 @@ function renderPerspectiveList(container, perspectives) {
     const date = document.createElement('time');
     date.className = 'date';
     date.dateTime = perspective.date;
-    date.textContent = perspective.date.slice(0, 7).replace('-', '.');
+    date.textContent = formatPerspectiveDate(perspective.date);
 
     const details = document.createElement('div');
     const heading = document.createElement('h3');
@@ -291,7 +300,7 @@ async function renderPerspectivePage(container) {
   title.textContent = perspective.title;
   summary.textContent = perspective.summary;
   date.dateTime = perspective.date;
-  date.textContent = perspective.date.slice(0, 7).replace('-', '.');
+  date.textContent = formatPerspectiveDate(perspective.date);
   author.textContent = 'Jerlyn Sally';
   breadcrumbTitle.textContent = perspective.title;
   document.title = `${perspective.title} — Jerlyn Sally`;

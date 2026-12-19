@@ -1,5 +1,3 @@
-# Systems Thinking in the age of AI: When to move slow to move fast
-
 With the widespread embedding of AI within software teams and frontier models getting larger context windows, writing several thousands of lines of code with a single coding agent takes a fraction of the time it used to take a team of software engineers.
 
 AI driven development has magnified what a team’s culture rewards and promotes – if teams have been appreciated for being feature factories, AI has unlocked the team to move ahead from all different directions without any time within a project schedule budgeted for problem validation or implementation checkpoints. For teams that work within highly regulated environments, the speed advantage that AI provides can be bottlenecked by processes built for people’s speed and hasn’t yet accounted for the speed of AI-assisted execution.
