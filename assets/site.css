@@ -191,17 +191,22 @@ section {
   padding:0
 }
 .identity-banner {
+  display:flex;
+  align-items:center;
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  padding:56px 0 48px
+  min-height:128px;
+  padding:16px 0
 }
 .identity-content {
   position:relative;
-  z-index:1
+  z-index:1;
+  flex:1;
+  min-width:0
 }
 .identity-introduction {
-  padding:36px 0
+  padding:16px 0
 }
 .madras-weave {
   display:none;
@@ -491,14 +496,8 @@ summary {
     gap:0;
     font-size:34px
   }
-  .identity {
-    padding:0
-  }
   .identity-banner {
-    padding:32px 0 56px
-  }
-  .identity-introduction {
-    padding:28px 0
+    padding:16px 0 56px
   }
   .madras-weave {
     top:auto;
@@ -770,7 +769,15 @@ nav a[aria-current=page] {
   width:fit-content
 }
 .aboutcopy {
-  max-width:70ch
+  display:grid;
+  min-width:0;
+  gap:clamp(16px,2vw,24px)
+}
+.aboutcopy p {
+  margin:0;
+  font-size:clamp(15px,1.15vw,17px);
+  line-height:1.7;
+  text-wrap:pretty
 }
 .about-layout {
   display:grid;
