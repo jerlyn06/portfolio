@@ -188,6 +188,9 @@ section {
   border-bottom:1px solid var(--border)
 }
 .identity {
+  padding:0
+}
+.identity-banner {
   position:relative;
   isolation:isolate;
   overflow:hidden;
@@ -196,6 +199,9 @@ section {
 .identity-content {
   position:relative;
   z-index:1
+}
+.identity-introduction {
+  padding:36px 0
 }
 .madras-weave {
   display:none;
@@ -315,7 +321,6 @@ h1 {
   }
 }
 .designation {
-  margin-top:10px;
   color:var(--text-secondary);
   font-size:16px
 }
@@ -487,7 +492,13 @@ summary {
     font-size:34px
   }
   .identity {
+    padding:0
+  }
+  .identity-banner {
     padding:32px 0 56px
+  }
+  .identity-introduction {
+    padding:28px 0
   }
   .madras-weave {
     top:auto;

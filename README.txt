@@ -1,1 +1,0 @@
-Static portfolio website hosted on GitHub Pages. Perspectives are maintained as Markdown files with metadata in perspectives/index.json. See README.md for the publishing workflow. No build step is required.
