@@ -1,1 +1,1 @@
-Portfolio prototype v0.2. Open index.html in a browser, or upload this folder to static hosting. No build step. All article/domain content is illustrative. Google Fonts requires internet. Resume and contact details are placeholders. All pages noindex. No CMS or tagging.
+Static portfolio website hosted on GitHub Pages. Perspectives are maintained as Markdown files with metadata in perspectives/index.json. See README.md for the publishing workflow. No build step is required.
