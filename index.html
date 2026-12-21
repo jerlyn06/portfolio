@@ -70,6 +70,26 @@
           <noscript><p class="perspectives-status">Enable JavaScript to view perspectives.</p></noscript>
           <div class="perspective-list" data-perspectives="recent" data-limit="3" aria-live="polite"></div>
         </section>
+        <section id="problems">
+          <div class="sectionhead">
+            <h2>Problems I've worked on</h2>
+          </div>
+          <div class="problem-graph" data-problem-graph>
+            <svg class="problem-graph__svg" viewBox="0 0 1000 540" role="group" aria-labelledby="problem-graph-title problem-graph-description">
+              <title id="problem-graph-title">Interactive map of provisional problem domains and related topics</title>
+              <desc id="problem-graph-description">Select a node to explore its description and connected topics. Use arrow keys to move between nodes.</desc>
+              <g class="problem-graph__connections" aria-hidden="true"></g>
+              <g class="problem-graph__nodes"></g>
+            </svg>
+            <ul class="problem-graph__list" aria-label="Problem domains and related topics"></ul>
+          </div>
+          <aside class="problem-graph__details" aria-live="polite" aria-atomic="true">
+            <h3 class="problem-graph__details-title">Explore a topic</h3>
+            <p class="problem-graph__details-copy">Select a node to see its context and connections.</p>
+            <p class="problem-graph__details-related" hidden></p>
+          </aside>
+          <a class="problem-graph__resume link" href="resume.html">View resume <svg class="arrow-icon" aria-hidden="true" focusable="false" role="presentation" width="16" height="16" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
         <section id="experience">
           <div class="sectionhead">
             <h2>Experience</h2>

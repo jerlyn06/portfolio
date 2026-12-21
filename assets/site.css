@@ -34,11 +34,15 @@
   color-scheme:light;
   --bg:#F9F9F7;
   --text-primary:#191919;
-  --text-secondary:#51534B;
+  --text-secondary:#555950;
   --border:#DEDFD7;
   --accent-primary:#4D5636;
   --accent-secondary:#858E51;
   --accent-highlight:#D1D978;
+  --graph-connection:#747D65;
+  --graph-domain-outline:#F9F9F7;
+  --graph-medium-outline:#191919;
+  --graph-small-outline:#4D5636;
   --monogram-start:#4D5636;
   --monogram-mid:#727C44;
   --monogram-end:#858E51
@@ -46,12 +50,16 @@
 :root[data-theme=dark] {
   color-scheme:dark;
   --bg:#191B19;
-  --text-primary:#EEEFE9;
-  --text-secondary:#AEB1A5;
+  --text-primary:#F0F0E9;
+  --text-secondary:#B0B4AA;
   --border:#363931;
   --accent-primary:#D1D978;
   --accent-secondary:#858E51;
   --accent-highlight:#B5C06D;
+  --graph-connection:#858E51;
+  --graph-domain-outline:#D1D978;
+  --graph-medium-outline:#191B19;
+  --graph-small-outline:#191B19;
   --monogram-start:#D1D978;
   --monogram-mid:#858E51;
   --monogram-end:#B5C06D
@@ -632,6 +640,96 @@ nav a[aria-current=page] {
 .perspective-list:empty {
   display:none
 }
+.problem-graph {
+  width:100%;
+}
+.problem-graph__svg {
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+.problem-graph__connections line {
+  stroke:var(--graph-connection);
+  stroke-width:1.5;
+  vector-effect:non-scaling-stroke;
+}
+.problem-graph__connections line.is-connected {
+  stroke:var(--accent-primary);
+  stroke-width:3;
+}
+.problem-graph__node {
+  cursor:pointer;
+  outline:none;
+}
+.problem-graph__node--domain {
+  --problem-node-outline:var(--graph-domain-outline);
+}
+.problem-graph__node--medium {
+  --problem-node-outline:var(--graph-medium-outline);
+}
+.problem-graph__node--small {
+  --problem-node-outline:var(--graph-small-outline);
+}
+.problem-graph__node circle {
+  stroke-width:2;
+  vector-effect:non-scaling-stroke;
+}
+.problem-graph__node--domain circle {
+  fill:#4D5636;
+  stroke:#4D5636;
+}
+.problem-graph__node--medium circle {
+  fill:#858E51;
+  stroke:#4D5636;
+}
+.problem-graph__node--small circle {
+  fill:#D1D978;
+  stroke:#4D5636;
+}
+:root[data-theme=dark] .problem-graph__node--domain circle {
+  stroke:#858E51;
+}
+:root[data-theme=dark] .problem-graph__node--medium circle {
+  stroke:#858E51;
+}
+.problem-graph__node text {
+  fill:var(--text-secondary);
+  font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;
+  pointer-events:none;
+  paint-order:stroke;
+  stroke:var(--bg);
+  stroke-linejoin:round;
+  stroke-width:4px;
+}
+.problem-graph__node:is(:hover,:focus-visible,.is-selected,.is-connected) circle {
+  stroke:var(--problem-node-outline);
+  stroke-width:3.5;
+}
+.problem-graph__list {
+  display:none;
+}
+.problem-graph__details {
+  margin-top:14px;
+  border-left:2px solid var(--accent-primary);
+  padding:4px 0 4px 16px;
+}
+.problem-graph__details-title {
+  font-size:15px;
+}
+.problem-graph__details-copy,
+.problem-graph__details-related {
+  margin-top:4px;
+  font-size:13px;
+}
+.problem-graph__details-related strong {
+  color:var(--text-primary);
+}
+.problem-graph__resume {
+  display:inline-block;
+  margin-top:18px;
+  font-weight:600;
+}
 .perspective-meta {
   color:var(--text-secondary);
   font-size:13px;
@@ -862,5 +960,85 @@ nav a[aria-current=page] {
   }
   .crumb {
     padding-top:16px
+  }
+}
+.problem-graph__list {
+  display:none;
+}
+@media(max-width:900px) {
+  .problem-graph__svg {
+    display:none;
+  }
+  .problem-graph__list {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 20px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .problem-graph__list li {
+    min-width:0;
+    border-top:1px solid var(--border);
+  }
+  .problem-graph__list button {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    min-height:48px;
+    padding:8px 0;
+    text-align:left;
+    font-size:13px;
+    line-height:1.35;
+  }
+  .problem-graph__list button[aria-pressed=true] {
+    color:var(--accent-primary);
+    font-weight:600;
+  }
+  .problem-graph__list button:focus-visible {
+    outline-offset:-2px;
+  }
+  .problem-graph__list-marker {
+    display:block;
+    flex:0 0 auto;
+    width:14px;
+    height:14px;
+    border:2px solid #4D5636;
+    border-radius:50%;
+    background:#D1D978;
+  }
+  .problem-graph__list-marker--domain {
+    width:22px;
+    height:22px;
+    border-color:#4D5636;
+    background:#4D5636;
+    --problem-node-outline:var(--graph-domain-outline);
+  }
+  .problem-graph__list-marker--medium {
+    width:18px;
+    height:18px;
+    border-color:#4D5636;
+    background:#858E51;
+    --problem-node-outline:var(--graph-medium-outline);
+  }
+  .problem-graph__list-marker:not(.problem-graph__list-marker--domain):not(.problem-graph__list-marker--medium) {
+    --problem-node-outline:var(--graph-small-outline);
+  }
+  :root[data-theme=dark] .problem-graph__list-marker--domain,
+  :root[data-theme=dark] .problem-graph__list-marker--medium {
+    border-color:#858E51;
+  }
+  .problem-graph__list button:is([aria-pressed=true],.is-connected) .problem-graph__list-marker {
+    outline:2px solid var(--problem-node-outline);
+    outline-offset:2px;
+  }
+  .problem-graph__list button[aria-pressed=true] .problem-graph__list-marker {
+    outline-width:3px;
+  }
+}
+@media(max-width:420px) {
+  .problem-graph__list {
+    grid-template-columns:1fr;
   }
 }
