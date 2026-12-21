@@ -305,8 +305,8 @@ function initializeProblemGraph() {
   const nodesById = new Map(problemGraphData.nodes.map((node) => [node.id, node]));
   const relatedById = new Map(problemGraphData.nodes.map((node) => [node.id, []]));
   const nodeElements = new Map();
+  const inlineDetailsById = new Map();
   const connectedEdges = new Map();
-  let selectedId = null;
 
   problemGraphData.relationships.forEach(([firstId, secondId]) => {
     const first = nodesById.get(firstId);
@@ -328,10 +328,10 @@ function initializeProblemGraph() {
   });
 
   function selectNode(nodeId) {
-    selectedId = nodeId;
     const selected = nodesById.get(nodeId);
     const relatedIds = relatedById.get(nodeId);
     const connectedIds = new Set([nodeId, ...relatedIds]);
+    graph.classList.add('has-selection');
 
     nodeElements.forEach((elements, id) => {
       const selectedNode = id === nodeId;
@@ -360,6 +360,25 @@ function initializeProblemGraph() {
       heading.textContent = 'Connected topics: ';
       detailsRelated.append(heading);
       detailsRelated.append(
+        relatedIds.map((id) => nodesById.get(id).label).join(', '),
+      );
+    }
+
+    inlineDetailsById.forEach((inlineDetails, id) => {
+      const isSelected = id === nodeId;
+      inlineDetails.container.hidden = !isSelected;
+      inlineDetails.container.parentElement.classList.toggle('has-details', isSelected);
+    });
+
+    const inlineDetails = inlineDetailsById.get(nodeId);
+    inlineDetails.copy.textContent = selected.description;
+    inlineDetails.related.hidden = relatedIds.length === 0;
+    inlineDetails.related.replaceChildren();
+    if (relatedIds.length) {
+      const heading = document.createElement('strong');
+      heading.textContent = 'Connected topics: ';
+      inlineDetails.related.append(heading);
+      inlineDetails.related.append(
         relatedIds.map((id) => nodesById.get(id).label).join(', '),
       );
     }
@@ -394,8 +413,23 @@ function initializeProblemGraph() {
       const marker = document.createElement('span');
       marker.className = `problem-graph__list-marker problem-graph__list-marker--${node.size}`;
       marker.setAttribute('aria-hidden', 'true');
+      const inlineDetails = document.createElement('div');
+      inlineDetails.className = 'problem-graph__list-details';
+      inlineDetails.setAttribute('aria-live', 'polite');
+      inlineDetails.setAttribute('aria-atomic', 'true');
+      inlineDetails.hidden = true;
+      const inlineCopy = document.createElement('p');
+      inlineCopy.className = 'problem-graph__list-details-copy';
+      const inlineRelated = document.createElement('p');
+      inlineRelated.className = 'problem-graph__list-details-related';
+      inlineDetails.append(inlineCopy, inlineRelated);
       element.append(marker, document.createTextNode(node.label));
-      item.append(element);
+      item.append(element, inlineDetails);
+      inlineDetailsById.set(node.id, {
+        container: inlineDetails,
+        copy: inlineCopy,
+        related: inlineRelated,
+      });
       list.append(item);
     }
 

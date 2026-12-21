@@ -981,6 +981,9 @@ nav a[aria-current=page] {
     min-width:0;
     border-top:1px solid var(--border);
   }
+  .problem-graph__list li.has-details {
+    grid-column:1/-1;
+  }
   .problem-graph__list button {
     display:flex;
     align-items:center;
@@ -1035,6 +1038,24 @@ nav a[aria-current=page] {
   }
   .problem-graph__list button[aria-pressed=true] .problem-graph__list-marker {
     outline-width:3px;
+  }
+  .problem-graph__list-details {
+    border-left:2px solid var(--accent-primary);
+    margin:0 0 12px 32px;
+    padding:2px 0 2px 12px;
+  }
+  .problem-graph__list-details[hidden] {
+    display:none;
+  }
+  .problem-graph__list-details p {
+    font-size:13px;
+    margin-top:5px;
+  }
+  .problem-graph__list-details-related strong {
+    color:var(--text-primary);
+  }
+  .problem-graph.has-selection + .problem-graph__details {
+    display:none;
   }
 }
 @media(max-width:420px) {
