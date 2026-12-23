@@ -1,0 +1,15 @@
+{
+  "featured_id": "talk-details-pending",
+  "talks": [
+    {
+      "id": "talk-details-pending",
+      "title": "Talk details coming soon",
+      "event": "Details to be added",
+      "date": "",
+      "description": "Provisional placeholder — add confirmed talk details when available.",
+      "recording_url": "",
+      "slides_url": "",
+      "provisional": true
+    }
+  ]
+}
