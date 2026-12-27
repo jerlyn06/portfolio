@@ -162,6 +162,7 @@ const problemGraphData = {
       labelY: 222,
       labelAnchor: 'middle',
       description: 'Scaling technical systems through cloud-native architecture, infrastructure modernisation, and engineering automation.',
+      companies: ['Speedgaze Technologies', 'Tau Films'],
     },
     {
       id: 'delivery-execution',
@@ -174,6 +175,7 @@ const problemGraphData = {
       labelY: 222,
       labelAnchor: 'middle',
       description: 'Executing complex technical initiatives from kick-off through deployment, including recovery of at-risk work and coordination across teams.',
+      companies: ['FPBlock', 'Charcoalblue'],
     },
     {
       id: 'technical-governance',
@@ -186,6 +188,7 @@ const problemGraphData = {
       labelY: 742,
       labelAnchor: 'middle',
       description: 'Establishing responsible engineering practices, delivery metrics, security controls, and portfolio-level risk visibility.',
+      companies: ['FPBlock', 'Speedgaze Technologies', 'Charcoalblue', 'Phantom Digital Effects'],
     },
     {
       id: 'technical-operations-management',
@@ -198,6 +201,7 @@ const problemGraphData = {
       labelY: 742,
       labelAnchor: 'middle',
       description: 'Managing the technology, services, vendors, and operational workflows that support reliable production and delivery.',
+      companies: ['Speedgaze Technologies', 'Phantom Digital Effects', 'Charcoalblue'],
     },
     {
       id: 'distributed-orchestration',
@@ -210,6 +214,8 @@ const problemGraphData = {
       labelY: 35,
       labelAnchor: 'middle',
       description: 'Architected an event-driven orchestration engine to manage distributed computing workflows within a cloud-native SaaS platform.',
+      primaryDomain: 'scaling-technical-systems',
+      companies: ['Speedgaze Technologies'],
     },
     {
       id: 'cloud-migration',
@@ -222,6 +228,8 @@ const problemGraphData = {
       labelY: 280,
       labelAnchor: 'start',
       description: 'Migrated core services and engineering workflows from on-premises infrastructure to AWS.',
+      primaryDomain: 'scaling-technical-systems',
+      companies: ['Speedgaze Technologies'],
     },
     {
       id: 'cicd-pipelines',
@@ -234,6 +242,8 @@ const problemGraphData = {
       labelY: 333,
       labelAnchor: 'middle',
       description: 'Built deployment pipelines using GitHub Actions and Docker to reduce manual deployment overhead.',
+      primaryDomain: 'technical-operations-management',
+      companies: ['Speedgaze Technologies'],
     },
     {
       id: 'infrastructure-cost-optimisation',
@@ -246,6 +256,8 @@ const problemGraphData = {
       labelY: 380,
       labelAnchor: 'middle',
       description: 'Achieved a 40% reduction in monthly infrastructure costs through cloud migration.',
+      primaryDomain: 'scaling-technical-systems',
+      companies: ['Speedgaze Technologies'],
     },
     {
       id: 'real-time-systems-integration',
@@ -258,6 +270,8 @@ const problemGraphData = {
       labelY: 35,
       labelAnchor: 'middle',
       description: 'Developed a real-time animation transfer integration within Unreal Engine to reduce rendering bottlenecks and accelerate creative revision cycles.',
+      primaryDomain: 'scaling-technical-systems',
+      companies: ['Tau Films'],
     },
     {
       id: 'at-risk-project-recovery',
@@ -270,6 +284,8 @@ const problemGraphData = {
       labelY: 325,
       labelAnchor: 'middle',
       description: 'Assumed ownership of a high-profile project midway through execution, stabilising engineering delivery and enabling completion within the project timeline.',
+      primaryDomain: 'delivery-execution',
+      companies: ['FPBlock'],
     },
     {
       id: 'real-world-asset-tokenisation',
@@ -282,6 +298,8 @@ const problemGraphData = {
       labelY: 280,
       labelAnchor: 'end',
       description: 'Led program delivery of an Ethereum-based asset tokenisation platform.',
+      primaryDomain: 'delivery-execution',
+      companies: ['FPBlock'],
     },
     {
       id: 'immersive-experience-delivery',
@@ -294,6 +312,8 @@ const problemGraphData = {
       labelY: 470,
       labelAnchor: 'middle',
       description: 'Ongoing responsibility: coordinating the delivery of software, digital content, and media systems for immersive experiences across APAC.',
+      primaryDomain: 'delivery-execution',
+      companies: ['Charcoalblue'],
     },
     {
       id: 'cross-functional-dependency-management',
@@ -306,6 +326,8 @@ const problemGraphData = {
       labelY: 580,
       labelAnchor: 'middle',
       description: 'Coordinated technical and non-technical stakeholders across seven time zones to deliver complex technical initiatives.',
+      primaryDomain: 'delivery-execution',
+      companies: ['FPBlock'],
     },
     {
       id: 'responsible-ai-assisted-sdlc',
@@ -318,6 +340,8 @@ const problemGraphData = {
       labelY: 850,
       labelAnchor: 'middle',
       description: 'Developed and piloted governance processes for responsible AI-assisted software development.',
+      primaryDomain: 'technical-governance',
+      companies: ['FPBlock'],
     },
     {
       id: 'engineering-delivery-metrics',
@@ -330,6 +354,8 @@ const problemGraphData = {
       labelY: 830,
       labelAnchor: 'middle',
       description: 'Established Agile delivery processes that improved team velocity by 55%, and implemented automation to improve engineering process visibility.',
+      primaryDomain: 'technical-governance',
+      companies: ['Speedgaze Technologies', 'FPBlock'],
     },
     {
       id: 'portfolio-risk-management',
@@ -342,6 +368,8 @@ const problemGraphData = {
       labelY: 530,
       labelAnchor: 'start',
       description: 'Ongoing responsibility: identifying portfolio-level delivery risks and contributing to the standardisation of partner delivery management.',
+      primaryDomain: 'technical-governance',
+      companies: ['Charcoalblue'],
     },
     {
       id: 'security-and-compliance',
@@ -354,6 +382,8 @@ const problemGraphData = {
       labelY: 580,
       labelAnchor: 'middle',
       description: 'Architected and implemented studio-wide compliance and cloud security workflows aligned with Netflix partnership requirements.',
+      primaryDomain: 'technical-governance',
+      companies: ['Phantom Digital Effects'],
     },
     {
       id: 'business-continuity',
@@ -366,6 +396,8 @@ const problemGraphData = {
       labelY: 540,
       labelAnchor: 'middle',
       description: 'Coordinated the transition of 180+ employees to secure cloud-based remote operations without disrupting production continuity.',
+      primaryDomain: 'technical-operations-management',
+      companies: ['Phantom Digital Effects'],
     },
     {
       id: 'it-service-management',
@@ -378,6 +410,8 @@ const problemGraphData = {
       labelY: 850,
       labelAnchor: 'start',
       description: 'Established IT governance processes, ticketing SLAs, and operational metrics, reducing inbound requests by 73%.',
+      primaryDomain: 'technical-operations-management',
+      companies: ['Phantom Digital Effects'],
     },
     {
       id: 'production-workflow-automation',
@@ -390,6 +424,8 @@ const problemGraphData = {
       labelY: 740,
       labelAnchor: 'middle',
       description: 'Led the architecture and development of an internal platform to automate production workflows.',
+      primaryDomain: 'technical-operations-management',
+      companies: ['Phantom Digital Effects'],
     },
     {
       id: 'technical-vendor-management',
@@ -402,6 +438,8 @@ const problemGraphData = {
       labelY: 805,
       labelAnchor: 'end',
       description: 'Ongoing responsibility: managing technical vendor procurement, qualification, and cross-functional delivery.',
+      primaryDomain: 'technical-operations-management',
+      companies: ['Charcoalblue'],
     },
   ],
   relationships: [
@@ -450,12 +488,26 @@ function initializeProblemGraph() {
   const list = graph.querySelector('.problem-graph__list');
   const detailsTitle = document.querySelector('.problem-graph__details-title');
   const detailsCopy = document.querySelector('.problem-graph__details-copy');
-  const detailsRelated = document.querySelector('.problem-graph__details-related');
+  const detailsExperience = document.querySelector('.problem-graph__details-experience');
   const nodesById = new Map(problemGraphData.nodes.map((node) => [node.id, node]));
   const relatedById = new Map(problemGraphData.nodes.map((node) => [node.id, []]));
   const nodeElements = new Map();
   const inlineDetailsById = new Map();
   const connectedEdges = new Map();
+  const mobileDomainLists = new Map();
+
+  problemGraphData.nodes.forEach((node) => {
+    if (!Array.isArray(node.companies)) {
+      throw new Error(`Missing company associations for problem graph node: ${node.id}.`);
+    }
+
+    if (node.size !== 'domain') {
+      const primaryDomain = nodesById.get(node.primaryDomain);
+      if (!primaryDomain || primaryDomain.size !== 'domain') {
+        throw new Error(`Unknown primary domain for problem graph node: ${node.id}.`);
+      }
+    }
+  });
 
   problemGraphData.relationships.forEach(([firstId, secondId]) => {
     const first = nodesById.get(firstId);
@@ -478,6 +530,9 @@ function initializeProblemGraph() {
 
   function selectNode(nodeId) {
     const selected = nodesById.get(nodeId);
+    if (!selected) {
+      throw new Error(`Unknown problem graph node: ${nodeId}.`);
+    }
     const relatedIds = relatedById.get(nodeId);
     const connectedIds = new Set([nodeId, ...relatedIds]);
     graph.classList.add('has-selection');
@@ -485,7 +540,14 @@ function initializeProblemGraph() {
     nodeElements.forEach((elements, id) => {
       const selectedNode = id === nodeId;
       elements.forEach((element) => {
-        element.setAttribute('aria-pressed', String(selectedNode));
+        if (
+          element.namespaceURI !== svgNamespace
+          && nodesById.get(id).size === 'domain'
+        ) {
+          element.removeAttribute('aria-pressed');
+        } else {
+          element.setAttribute('aria-pressed', String(selectedNode));
+        }
         element.setAttribute('tabindex', String(selectedNode ? 0 : -1));
         element.classList.toggle('is-selected', selectedNode);
         element.classList.toggle('is-connected', !selectedNode && connectedIds.has(id));
@@ -502,15 +564,12 @@ function initializeProblemGraph() {
 
     detailsTitle.textContent = selected.label;
     detailsCopy.textContent = selected.description;
-    detailsRelated.hidden = relatedIds.length === 0;
-    detailsRelated.replaceChildren();
-    if (relatedIds.length) {
+    detailsExperience.hidden = selected.companies.length === 0;
+    detailsExperience.replaceChildren();
+    if (selected.companies.length) {
       const heading = document.createElement('strong');
-      heading.textContent = 'Connected topics: ';
-      detailsRelated.append(heading);
-      detailsRelated.append(
-        relatedIds.map((id) => nodesById.get(id).label).join(', '),
-      );
+      heading.textContent = 'Experience at: ';
+      detailsExperience.append(heading, selected.companies.join(', '));
     }
 
     inlineDetailsById.forEach((inlineDetails, id) => {
@@ -521,16 +580,21 @@ function initializeProblemGraph() {
 
     const inlineDetails = inlineDetailsById.get(nodeId);
     inlineDetails.copy.textContent = selected.description;
-    inlineDetails.related.hidden = relatedIds.length === 0;
-    inlineDetails.related.replaceChildren();
-    if (relatedIds.length) {
+    inlineDetails.experience.hidden = selected.companies.length === 0;
+    inlineDetails.experience.replaceChildren();
+    if (selected.companies.length) {
       const heading = document.createElement('strong');
-      heading.textContent = 'Connected topics: ';
-      inlineDetails.related.append(heading);
-      inlineDetails.related.append(
-        relatedIds.map((id) => nodesById.get(id).label).join(', '),
-      );
+      heading.textContent = 'Experience at: ';
+      inlineDetails.experience.append(heading, selected.companies.join(', '));
     }
+  }
+
+  function toggleDomain(node, element) {
+    const children = mobileDomainLists.get(node.id);
+    const expanded = element.getAttribute('aria-expanded') === 'true';
+    element.setAttribute('aria-expanded', String(!expanded));
+    children.hidden = expanded;
+    selectNode(node.id);
   }
 
   function createNodeButton(node, isSvg) {
@@ -565,7 +629,7 @@ function initializeProblemGraph() {
       const item = document.createElement('li');
       element = document.createElement('button');
       element.type = 'button';
-      element.className = 'problem-graph__list-button';
+      element.className = `problem-graph__list-button problem-graph__list-button--${node.size === 'domain' ? 'domain' : 'secondary'}`;
 
       const marker = document.createElement('span');
       marker.className = `problem-graph__list-marker problem-graph__list-marker--${node.size}`;
@@ -577,51 +641,86 @@ function initializeProblemGraph() {
       inlineDetails.hidden = true;
       const inlineCopy = document.createElement('p');
       inlineCopy.className = 'problem-graph__list-details-copy';
-      const inlineRelated = document.createElement('p');
-      inlineRelated.className = 'problem-graph__list-details-related';
-      inlineDetails.append(inlineCopy, inlineRelated);
+      const inlineExperience = document.createElement('p');
+      inlineExperience.className = 'problem-graph__list-experience';
+      inlineDetails.append(inlineCopy, inlineExperience);
       element.append(marker, document.createTextNode(node.label));
       item.append(element, inlineDetails);
       inlineDetailsById.set(node.id, {
         container: inlineDetails,
         copy: inlineCopy,
-        related: inlineRelated,
+        experience: inlineExperience,
       });
-      list.append(item);
+      if (node.size === 'domain') {
+        const children = document.createElement('ul');
+        children.id = `problem-graph-${node.id}-children`;
+        children.className = 'problem-graph__children';
+        children.setAttribute('aria-label', `${node.label} problems`);
+        children.hidden = true;
+        element.setAttribute('aria-expanded', 'false');
+        element.setAttribute('aria-controls', children.id);
+        item.append(children);
+        list.append(item);
+        mobileDomainLists.set(node.id, children);
+      } else {
+        const children = mobileDomainLists.get(node.primaryDomain);
+        if (!children) {
+          throw new Error(`Primary domain must precede its problem graph nodes: ${node.id}.`);
+        }
+        children.append(item);
+      }
     }
 
     if (isSvg) {
       element.setAttribute('role', 'button');
     }
     element.setAttribute('aria-label', `${node.label}, ${node.size === 'domain' ? 'problem domain' : node.size === 'medium' ? 'problem' : 'technical intervention'}`);
-    element.setAttribute('aria-pressed', 'false');
+    if (isSvg || node.size !== 'domain') {
+      element.setAttribute('aria-pressed', 'false');
+    }
     element.setAttribute('tabindex', node.id === problemGraphData.nodes[0].id ? '0' : '-1');
     element.dataset.nodeId = node.id;
-    element.addEventListener('click', () => selectNode(node.id));
+    element.addEventListener('click', () => {
+      if (!isSvg && node.size === 'domain') {
+        toggleDomain(node, element);
+      } else {
+        selectNode(node.id);
+      }
+    });
     element.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        selectNode(node.id);
+        if (!isSvg && node.size === 'domain') {
+          toggleDomain(node, element);
+        } else {
+          selectNode(node.id);
+        }
         return;
       }
 
-      const currentIndex = problemGraphData.nodes.findIndex(({ id }) => id === node.id);
+      const isSvgNode = element.namespaceURI === svgNamespace;
+      const navigableNodes = isSvgNode
+        ? problemGraphData.nodes
+        : [...list.querySelectorAll('button[data-node-id]')]
+          .filter((button) => button.getClientRects().length)
+          .map((button) => nodesById.get(button.dataset.nodeId));
+      const currentIndex = navigableNodes.findIndex(({ id }) => id === node.id);
       let nextIndex;
       if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        nextIndex = (currentIndex + 1) % problemGraphData.nodes.length;
+        nextIndex = (currentIndex + 1) % navigableNodes.length;
       } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        nextIndex = (currentIndex - 1 + problemGraphData.nodes.length) % problemGraphData.nodes.length;
+        nextIndex = (currentIndex - 1 + navigableNodes.length) % navigableNodes.length;
       } else if (event.key === 'Home') {
         nextIndex = 0;
       } else if (event.key === 'End') {
-        nextIndex = problemGraphData.nodes.length - 1;
+        nextIndex = navigableNodes.length - 1;
       } else {
         return;
       }
 
       event.preventDefault();
-      const nextNode = problemGraphData.nodes[nextIndex];
-      const matchingRepresentation = element.namespaceURI === svgNamespace ? 0 : 1;
+      const nextNode = navigableNodes[nextIndex];
+      const matchingRepresentation = isSvgNode ? 0 : 1;
       let nextElement;
       nodeElements.forEach((representations, id) => {
         representations.forEach((nodeElement, representationIndex) => {

@@ -750,11 +750,11 @@ nav a[aria-current=page] {
   font-size:15px;
 }
 .problem-graph__details-copy,
-.problem-graph__details-related {
+.problem-graph__details-experience {
   margin-top:4px;
   font-size:13px;
 }
-.problem-graph__details-related strong {
+.problem-graph__details-experience strong {
   color:var(--text-primary);
 }
 .problem-graph__resume {
@@ -1009,31 +1009,60 @@ nav a[aria-current=page] {
   }
   .problem-graph__list {
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:0 20px;
+    grid-template-columns:1fr;
     list-style:none;
     margin:0;
     padding:0;
   }
-  .problem-graph__list li {
+  .problem-graph__list > li {
     min-width:0;
     border-top:1px solid var(--border);
   }
-  .problem-graph__list li.has-details {
-    grid-column:1/-1;
+  .problem-graph__children {
+    display:grid;
+    grid-template-columns:1fr;
+    list-style:none;
+    margin:0 0 8px 22px;
+    padding:0 0 0 14px;
+    border-left:1px solid var(--border);
+  }
+  .problem-graph__children[hidden] {
+    display:none;
+  }
+  .problem-graph__children > li {
+    min-width:0;
+    border-top:1px solid var(--border);
   }
   .problem-graph__list button {
     display:flex;
     align-items:center;
     gap:10px;
     width:100%;
-    min-height:48px;
-    padding:8px 0;
+    min-height:52px;
+    padding:8px 12px 8px 0;
     text-align:left;
-    font-size:13px;
-    line-height:1.35;
+    font-size:14px;
+    line-height:1.45;
   }
-  .problem-graph__list button[aria-pressed=true] {
+  .problem-graph__list button.problem-graph__list-button--domain {
+    min-height:56px;
+    font-size:15px;
+    font-weight:600;
+  }
+  .problem-graph__list-button--domain::after {
+    width:8px;
+    height:8px;
+    margin:0 2px 4px auto;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    content:"";
+    transform:rotate(45deg);
+  }
+  .problem-graph__list-button--domain[aria-expanded=true]::after {
+    margin-bottom:-4px;
+    transform:rotate(225deg);
+  }
+  .problem-graph__list button:is([aria-pressed=true],.is-selected) {
     color:var(--accent-primary);
     font-weight:600;
   }
@@ -1070,7 +1099,7 @@ nav a[aria-current=page] {
   :root[data-theme=dark] .problem-graph__list-marker--medium {
     border-color:#858E51;
   }
-  .problem-graph__list button:is([aria-pressed=true],.is-connected) .problem-graph__list-marker {
+  .problem-graph__list button:is([aria-pressed=true],.is-connected,.is-selected) .problem-graph__list-marker {
     outline:2px solid var(--problem-node-outline);
     outline-offset:2px;
   }
@@ -1079,26 +1108,25 @@ nav a[aria-current=page] {
   }
   .problem-graph__list-details {
     border-left:2px solid var(--accent-primary);
-    margin:0 0 12px 32px;
+    margin:0 0 12px 34px;
     padding:2px 0 2px 12px;
+  }
+  .problem-graph__children .problem-graph__list-details {
+    margin-left:28px;
   }
   .problem-graph__list-details[hidden] {
     display:none;
   }
   .problem-graph__list-details p {
-    font-size:13px;
+    font-size:14px;
+    line-height:1.5;
     margin-top:5px;
   }
-  .problem-graph__list-details-related strong {
+  .problem-graph__list-experience strong {
     color:var(--text-primary);
   }
   .problem-graph.has-selection + .problem-graph__details {
     display:none;
-  }
-}
-@media(max-width:420px) {
-  .problem-graph__list {
-    grid-template-columns:1fr;
   }
 }
 .resume-page {
