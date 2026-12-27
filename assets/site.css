@@ -682,11 +682,13 @@ nav a[aria-current=page] {
 .problem-graph__connections line {
   stroke:var(--graph-connection);
   stroke-width:1.5;
+  stroke-opacity:.48;
   vector-effect:non-scaling-stroke;
 }
 .problem-graph__connections line.is-connected {
   stroke:var(--accent-primary);
   stroke-width:3;
+  stroke-opacity:1;
 }
 .problem-graph__node {
   cursor:pointer;
@@ -725,7 +727,7 @@ nav a[aria-current=page] {
 }
 .problem-graph__node text {
   fill:var(--text-secondary);
-  font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;
+  font:500 17px/1.2 "IBM Plex Sans",Arial,sans-serif;
   pointer-events:none;
   paint-order:stroke;
   stroke:var(--bg);
