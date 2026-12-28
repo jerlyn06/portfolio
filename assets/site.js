@@ -486,15 +486,21 @@ function initializeProblemGraph() {
   const connections = graph.querySelector('.problem-graph__connections');
   const svgNodes = graph.querySelector('.problem-graph__nodes');
   const list = graph.querySelector('.problem-graph__list');
+  const details = document.querySelector('.problem-graph__details');
   const detailsTitle = document.querySelector('.problem-graph__details-title');
   const detailsCopy = document.querySelector('.problem-graph__details-copy');
   const detailsExperience = document.querySelector('.problem-graph__details-experience');
+  const detailsClose = document.querySelector('.problem-graph__details-close');
+  const siteHeader = document.querySelector('.wrap > header');
+  const desktopGraph = window.matchMedia('(min-width: 901px)');
   const nodesById = new Map(problemGraphData.nodes.map((node) => [node.id, node]));
   const relatedById = new Map(problemGraphData.nodes.map((node) => [node.id, []]));
   const nodeElements = new Map();
   const inlineDetailsById = new Map();
   const connectedEdges = new Map();
   const mobileDomainLists = new Map();
+  let selectedNodeId = null;
+  let positionFrame = 0;
 
   problemGraphData.nodes.forEach((node) => {
     if (!Array.isArray(node.companies)) {
@@ -528,11 +534,191 @@ function initializeProblemGraph() {
     connectedEdges.set(`${firstId}:${secondId}`, line);
   });
 
+  function positionDetails() {
+    if (!selectedNodeId || details.hidden || !desktopGraph.matches) {
+      return;
+    }
+
+    const selectedElement = nodeElements.get(selectedNodeId)?.[0];
+    if (!selectedElement || !selectedElement.getClientRects().length) {
+      return;
+    }
+
+    const anchor = selectedElement.getBoundingClientRect();
+    const headerRect = siteHeader.getBoundingClientRect();
+    const scaleX = siteHeader.offsetWidth
+      ? headerRect.width / siteHeader.offsetWidth
+      : 1;
+    const scaleY = siteHeader.offsetHeight
+      ? headerRect.height / siteHeader.offsetHeight
+      : 1;
+    const gutter = 16;
+    const gap = 12;
+    const topLimit = Math.max(gutter, headerRect.bottom + gap);
+    const bottomLimit = Math.max(topLimit, window.innerHeight - gutter);
+    details.style.maxHeight = `${(bottomLimit - topLimit) / scaleY}px`;
+    details.style.left = `${gutter / scaleX}px`;
+    details.style.top = `${topLimit / scaleY}px`;
+    details.style.visibility = 'hidden';
+    const popover = details.getBoundingClientRect();
+    details.style.visibility = '';
+
+    const maxLeft = Math.max(gutter, window.innerWidth - popover.width - gutter);
+    const maxTop = Math.max(topLimit, bottomLimit - popover.height);
+    const clamp = (value, minimum, maximum) =>
+      Math.min(Math.max(value, minimum), maximum);
+    const centeredTop = anchor.top + (anchor.height - popover.height) / 2;
+    const centeredLeft = anchor.left + (anchor.width - popover.width) / 2;
+    const horizontalPositions = [
+      centeredLeft,
+      anchor.left,
+      anchor.right - popover.width,
+    ];
+    const verticalPositions = [
+      centeredTop,
+      anchor.top,
+      anchor.bottom - popover.height,
+    ];
+    const candidates = [
+      ...verticalPositions.map((top) => ({
+        left: anchor.right + gap,
+        top,
+      })),
+      ...verticalPositions.map((top) => ({
+        left: anchor.left - popover.width - gap,
+        top,
+      })),
+      ...horizontalPositions.map((left) => ({
+        left,
+        top: anchor.bottom + gap,
+      })),
+      ...horizontalPositions.map((left) => ({
+        left,
+        top: anchor.top - popover.height - gap,
+      })),
+    ].map(({ left, top }) => ({
+      left: clamp(left, gutter, maxLeft),
+      top: clamp(top, topLimit, maxTop),
+    }));
+
+    const nodeRects = [...svgNodes.querySelectorAll('.problem-graph__node')]
+      .map((element) => ({
+        id: element.dataset.nodeId,
+        rect: element.getBoundingClientRect(),
+        circle: element.querySelector('circle').getBoundingClientRect(),
+      }));
+    const closeControl = detailsClose.getBoundingClientRect();
+    const closeOffset = {
+      left: closeControl.left - popover.left,
+      right: closeControl.right - popover.left,
+      top: closeControl.top - popover.top,
+      bottom: closeControl.bottom - popover.top,
+    };
+    const connectedIds = new Set([
+      selectedNodeId,
+      ...relatedById.get(selectedNodeId),
+    ]);
+    const score = ({ left, top }) => {
+      const right = left + popover.width;
+      const bottom = top + popover.height;
+      return nodeRects.reduce((total, { id, rect, circle }) => {
+        const overlapWidth = Math.max(
+          0,
+          Math.min(right, rect.right) - Math.max(left, rect.left),
+        );
+        const overlapHeight = Math.max(
+          0,
+          Math.min(bottom, rect.bottom) - Math.max(top, rect.top),
+        );
+        const closeOverlapWidth = Math.max(
+          0,
+          Math.min(left + closeOffset.right, circle.right) -
+            Math.max(left + closeOffset.left, circle.left),
+        );
+        const closeOverlapHeight = Math.max(
+          0,
+          Math.min(top + closeOffset.bottom, circle.bottom) -
+            Math.max(top + closeOffset.top, circle.top),
+        );
+        const weight =
+          id === selectedNodeId ? 1_000_000 : connectedIds.has(id) ? 8 : 1;
+        return (
+          total +
+          overlapWidth * overlapHeight * weight +
+          closeOverlapWidth * closeOverlapHeight * 100
+        );
+      }, 0);
+    };
+    const position = candidates
+      .map((candidate) => ({ ...candidate, score: score(candidate) }))
+      .reduce((best, candidate) =>
+        candidate.score < best.score ? candidate : best,
+    );
+    details.style.left = `${position.left / scaleX}px`;
+    details.style.top = `${position.top / scaleY}px`;
+  }
+
+  function scheduleDetailsPosition() {
+    if (positionFrame) {
+      return;
+    }
+    positionFrame = window.requestAnimationFrame(() => {
+      positionFrame = 0;
+      positionDetails();
+    });
+  }
+
+  function syncDetailsPosition() {
+    details.hidden = !selectedNodeId || !desktopGraph.matches;
+    if (!details.hidden) {
+      positionDetails();
+    }
+  }
+
+  function clearSelection(restoreFocus = false) {
+    if (!selectedNodeId) {
+      return;
+    }
+
+    const clearedNodeId = selectedNodeId;
+    selectedNodeId = null;
+    graph.classList.remove('has-selection');
+    nodeElements.forEach((elements, id) => {
+      elements.forEach((element) => {
+        if (
+          element.namespaceURI !== svgNamespace &&
+          nodesById.get(id).size === 'domain'
+        ) {
+          element.removeAttribute('aria-pressed');
+        } else {
+          element.setAttribute('aria-pressed', 'false');
+        }
+        element.setAttribute(
+          'tabindex',
+          String(id === problemGraphData.nodes[0].id ? 0 : -1),
+        );
+        element.classList.remove('is-selected', 'is-connected');
+      });
+    });
+    connectedEdges.forEach((line) => line.classList.remove('is-connected'));
+    inlineDetailsById.forEach((inlineDetails) => {
+      inlineDetails.container.hidden = true;
+      inlineDetails.container.parentElement.classList.remove('has-details');
+    });
+    details.hidden = true;
+
+    if (restoreFocus) {
+      const representations = nodeElements.get(clearedNodeId);
+      representations[desktopGraph.matches ? 0 : 1].focus();
+    }
+  }
+
   function selectNode(nodeId) {
     const selected = nodesById.get(nodeId);
     if (!selected) {
       throw new Error(`Unknown problem graph node: ${nodeId}.`);
     }
+    selectedNodeId = nodeId;
     const relatedIds = relatedById.get(nodeId);
     const connectedIds = new Set([nodeId, ...relatedIds]);
     graph.classList.add('has-selection');
@@ -541,8 +727,8 @@ function initializeProblemGraph() {
       const selectedNode = id === nodeId;
       elements.forEach((element) => {
         if (
-          element.namespaceURI !== svgNamespace
-          && nodesById.get(id).size === 'domain'
+          element.namespaceURI !== svgNamespace &&
+          nodesById.get(id).size === 'domain'
         ) {
           element.removeAttribute('aria-pressed');
         } else {
@@ -587,7 +773,44 @@ function initializeProblemGraph() {
       heading.textContent = 'Experience at: ';
       inlineDetails.experience.append(heading, selected.companies.join(', '));
     }
+    syncDetailsPosition();
   }
+
+  detailsClose.addEventListener('click', () => clearSelection(true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && selectedNodeId && !details.hidden) {
+      event.preventDefault();
+      clearSelection(true);
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!selectedNodeId || details.hidden || !(event.target instanceof Element)) {
+      return;
+    }
+    if (details.contains(event.target)) {
+      if (event.target.closest('.problem-graph__details-close')) {
+        return;
+      }
+
+      const currentVisibility = details.style.visibility;
+      details.style.visibility = 'hidden';
+      const underlyingNode = document
+        .elementFromPoint(event.clientX, event.clientY)
+        ?.closest('.problem-graph__node');
+      details.style.visibility = currentVisibility;
+      if (underlyingNode) {
+        event.preventDefault();
+        selectNode(underlyingNode.dataset.nodeId);
+      }
+      return;
+    }
+    if (event.target.closest('.problem-graph__node')) {
+      return;
+    }
+    clearSelection();
+  });
+  window.addEventListener('resize', syncDetailsPosition);
+  window.addEventListener('scroll', scheduleDetailsPosition, { passive: true });
 
   function toggleDomain(node, element) {
     const children = mobileDomainLists.get(node.id);

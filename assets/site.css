@@ -32,6 +32,7 @@
 }
 :root {
   color-scheme:light;
+  --scroll-offset:92px;
   --bg:#F9F9F7;
   --text-primary:#191919;
   --text-secondary:#555950;
@@ -73,6 +74,9 @@ body {
   color:var(--text-primary);
   font:400 16px/1.55 "IBM Plex Sans",Arial,sans-serif
 }
+html {
+  scroll-padding-top:var(--scroll-offset)
+}
 .wrap {
   max-width:1120px;
   margin:auto;
@@ -84,6 +88,12 @@ header {
   gap:28px;
   min-height:80px;
   border-bottom:1px solid var(--border)
+}
+.wrap > header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--bg)
 }
 .mark {
   font:600 32px/1.5 "Noto Sans Tamil",sans-serif;
@@ -502,9 +512,12 @@ summary {
   left:10px;
   top:10px;
   background:var(--bg);
-  z-index:5
+  z-index:40
 }
 @media(max-width:760px) {
+  :root {
+    --scroll-offset:76px;
+  }
   .wrap {
     padding:0 22px
   }
@@ -513,7 +526,6 @@ summary {
     grid-template-columns:minmax(0,1fr) 44px 44px;
     grid-template-rows:64px auto;
     min-height:64px;
-    position:relative;
     column-gap:6px;
     row-gap:0;
     align-items:center
@@ -768,17 +780,57 @@ nav a[aria-current=page] {
   display:none;
 }
 .problem-graph__details {
-  margin-top:14px;
-  border-left:2px solid var(--accent-primary);
-  padding:4px 0 4px 16px;
+  position:fixed;
+  z-index:30;
+  width:min(360px,calc(100vw - 32px));
+  max-height:calc(100vh - var(--scroll-offset) - 16px);
+  overflow:auto;
+  margin:0;
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent-primary);
+  padding:16px;
+  background:var(--bg);
+  color:var(--text-primary);
+  box-shadow:0 12px 30px rgb(0 0 0 / 18%)
+}
+.problem-graph__details[hidden] {
+  display:none
+}
+.problem-graph__details-header {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px
 }
 .problem-graph__details-title {
-  font-size:15px;
+  margin:0;
+  font-size:16px
+}
+.problem-graph__details-close {
+  display:grid;
+  flex:0 0 44px;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  margin:-8px -8px 0 0;
+  border-radius:2px
+}
+.problem-graph__details-close:hover {
+  background:var(--border)
+}
+.problem-graph__details-close svg {
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round
 }
 .problem-graph__details-copy,
 .problem-graph__details-experience {
-  margin-top:4px;
-  font-size:13px;
+  margin:10px 0 0;
+  font-size:14px;
+  overflow-wrap:anywhere
 }
 .problem-graph__details-experience strong {
   color:var(--text-primary);
@@ -1033,6 +1085,9 @@ nav a[aria-current=page] {
   .problem-graph__svg {
     display:none;
   }
+  .problem-graph__details {
+    display:none;
+  }
   .problem-graph__list {
     display:grid;
     grid-template-columns:1fr;
@@ -1150,9 +1205,6 @@ nav a[aria-current=page] {
   }
   .problem-graph__list-experience strong {
     color:var(--text-primary);
-  }
-  .problem-graph.has-selection + .problem-graph__details {
-    display:none;
   }
 }
 .resume-page {
