@@ -716,14 +716,17 @@ nav a[aria-current=page] {
 }
 .problem-graph__connections line {
   stroke:var(--graph-connection);
-  stroke-width:1.5;
-  stroke-opacity:.48;
+  stroke-width:1;
+  stroke-opacity:.22;
   vector-effect:non-scaling-stroke;
 }
 .problem-graph__connections line.is-connected {
   stroke:var(--accent-primary);
   stroke-width:3;
   stroke-opacity:1;
+}
+.problem-graph.has-selection .problem-graph__connections line:not(.is-connected) {
+  display:none;
 }
 .problem-graph__node {
   cursor:pointer;
