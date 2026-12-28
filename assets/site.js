@@ -1083,10 +1083,6 @@ async function loadSpeakingIndex() {
             (topic) => typeof topic !== 'string' || !topic.trim(),
           ))) ||
       (entry.resources !== undefined && !Array.isArray(entry.resources)) ||
-      (entry.contact_text !== undefined &&
-        typeof entry.contact_text !== 'string') ||
-      (entry.contact_url !== undefined &&
-        typeof entry.contact_url !== 'string') ||
       (entry.provisional !== undefined &&
         typeof entry.provisional !== 'boolean')
     ) {
@@ -1148,8 +1144,6 @@ async function loadSpeakingIndex() {
       description,
       topics: entry.topics || [],
       resources,
-      contactText: entry.contact_text || '',
-      contactUrl: normalizeSpeakingContactUrl(entry.contact_url, entry.id),
       provisional: entry.provisional === true,
     };
   });
@@ -1179,27 +1173,6 @@ function normalizeSpeakingUrl(value, id, label) {
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
     throw new Error(`Invalid ${label} for ${id}.`);
-  }
-  return url.href;
-}
-
-function normalizeSpeakingContactUrl(value, id) {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') {
-    throw new Error(`Invalid contact URL for ${id}.`);
-  }
-
-  let url;
-  try {
-    url = new URL(value, document.baseURI);
-  } catch {
-    throw new Error(`Invalid contact URL for ${id}.`);
-  }
-
-  if (url.protocol !== 'mailto:') {
-    throw new Error(`Invalid contact URL for ${id}.`);
   }
   return url.href;
 }
@@ -1273,16 +1246,6 @@ function renderSpeakingList(container, talks) {
     const links = createSpeakingLinks(talk);
     if (links) {
       details.append(links);
-    }
-
-    if (talk.contactText && talk.contactUrl) {
-      const contact = document.createElement('p');
-      contact.className = 'speaking-entry__contact';
-      const link = document.createElement('a');
-      link.href = talk.contactUrl;
-      link.textContent = talk.contactText;
-      contact.append(link);
-      details.append(contact);
     }
 
     article.append(date, details);
