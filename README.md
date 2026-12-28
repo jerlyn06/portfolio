@@ -24,3 +24,7 @@ Static portfolio site hosted on GitHub Pages. Perspectives are authored as Markd
 The reusable article URL is `perspective.html?article=article-slug`. Marked and DOMPurify are self-hosted in `assets/vendor/`; their pinned versions and license texts are included alongside the browser builds.
 
 To preview locally, serve the repository over HTTP (for example, `python3 -m http.server`) because browsers restrict `fetch()` from `file://` pages.
+
+## Publishing a talk
+
+Add talk metadata to `speaking/index.json` and set `featured_id` to the talk shown on the homepage. Talk resources are listed only when present; a resource can include a `download` filename to make the browser download the original file.

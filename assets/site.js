@@ -839,9 +839,31 @@ async function loadSpeakingIndex() {
       typeof entry.event !== 'string' ||
       !entry.event.trim() ||
       typeof entry.date !== 'string' ||
-      (entry.date !== '' && !isIsoDate(entry.date)) ||
-      typeof entry.description !== 'string' ||
-      !entry.description.trim() ||
+      (entry.date !== '' &&
+        !/^\d{4}$/.test(entry.date) &&
+        !isIsoDate(entry.date)) ||
+      (typeof entry.description !== 'string' &&
+        !Array.isArray(entry.description)) ||
+      (typeof entry.description === 'string' && !entry.description.trim()) ||
+      (Array.isArray(entry.description) &&
+        (!entry.description.length ||
+          entry.description.some(
+            (paragraph) => typeof paragraph !== 'string' || !paragraph.trim(),
+          ))) ||
+      (entry.subtitle !== undefined && typeof entry.subtitle !== 'string') ||
+      (entry.summary !== undefined && typeof entry.summary !== 'string') ||
+      (entry.featured_metadata !== undefined &&
+        typeof entry.featured_metadata !== 'string') ||
+      (entry.topics !== undefined &&
+        (!Array.isArray(entry.topics) ||
+          entry.topics.some(
+            (topic) => typeof topic !== 'string' || !topic.trim(),
+          ))) ||
+      (entry.resources !== undefined && !Array.isArray(entry.resources)) ||
+      (entry.contact_text !== undefined &&
+        typeof entry.contact_text !== 'string') ||
+      (entry.contact_url !== undefined &&
+        typeof entry.contact_url !== 'string') ||
       (entry.provisional !== undefined &&
         typeof entry.provisional !== 'boolean')
     ) {
@@ -853,22 +875,58 @@ async function loadSpeakingIndex() {
     }
     ids.add(entry.id);
 
+    const description = Array.isArray(entry.description)
+      ? entry.description
+      : [entry.description];
+    const resources = (entry.resources || []).map((resource) => {
+      if (
+        !resource ||
+        typeof resource.label !== 'string' ||
+        !resource.label.trim() ||
+        typeof resource.url !== 'string' ||
+        (resource.download !== undefined &&
+          typeof resource.download !== 'string')
+      ) {
+        throw new Error(`Invalid speaking resource for ${entry.id}.`);
+      }
+
+      return {
+        label: resource.label,
+        url: normalizeSpeakingUrl(resource.url, entry.id, 'resource URL'),
+        download: resource.download || null,
+      };
+    });
+
+    const recordingUrl = normalizeSpeakingUrl(
+      entry.recording_url,
+      entry.id,
+      'recording URL',
+    );
+    const slidesUrl = normalizeSpeakingUrl(
+      entry.slides_url,
+      entry.id,
+      'slides URL',
+    );
+    if (recordingUrl) {
+      resources.push({ label: 'Watch recording', url: recordingUrl, download: null });
+    }
+    if (slidesUrl) {
+      resources.push({ label: 'View slides', url: slidesUrl, download: null });
+    }
+
     return {
       id: entry.id,
       title: entry.title,
+      subtitle: entry.subtitle || '',
       event: entry.event,
       date: entry.date,
-      description: entry.description,
-      recordingUrl: normalizeSpeakingUrl(
-        entry.recording_url,
-        entry.id,
-        'recording URL',
-      ),
-      slidesUrl: normalizeSpeakingUrl(
-        entry.slides_url,
-        entry.id,
-        'slides URL',
-      ),
+      featuredMetadata: entry.featured_metadata || '',
+      summary: entry.summary || description[0],
+      description,
+      topics: entry.topics || [],
+      resources,
+      contactText: entry.contact_text || '',
+      contactUrl: normalizeSpeakingContactUrl(entry.contact_url, entry.id),
       provisional: entry.provisional === true,
     };
   });
@@ -902,6 +960,27 @@ function normalizeSpeakingUrl(value, id, label) {
   return url.href;
 }
 
+function normalizeSpeakingContactUrl(value, id) {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'string') {
+    throw new Error(`Invalid contact URL for ${id}.`);
+  }
+
+  let url;
+  try {
+    url = new URL(value, document.baseURI);
+  } catch {
+    throw new Error(`Invalid contact URL for ${id}.`);
+  }
+
+  if (url.protocol !== 'mailto:') {
+    throw new Error(`Invalid contact URL for ${id}.`);
+  }
+  return url.href;
+}
+
 function renderSpeakingList(container, talks) {
   if (!talks.length) {
     showSpeakingMessage(container, 'No talks have been added yet.');
@@ -920,7 +999,7 @@ function renderSpeakingList(container, talks) {
     date.className = 'date';
     if (talk.date) {
       date.dateTime = talk.date;
-      date.textContent = formatPerspectiveDate(talk.date);
+      date.textContent = formatSpeakingDate(talk.date);
     } else {
       date.textContent = 'Date pending';
     }
@@ -928,13 +1007,38 @@ function renderSpeakingList(container, talks) {
     const details = document.createElement('div');
     const title = document.createElement('h3');
     title.textContent = talk.title;
+    if (talk.subtitle) {
+      const subtitle = document.createElement('p');
+      subtitle.className = 'speaking-entry__subtitle';
+      subtitle.textContent = talk.subtitle;
+      details.append(title, subtitle);
+    } else {
+      details.append(title);
+    }
     const event = document.createElement('p');
     event.className = 'speaking-entry__event';
     event.textContent = talk.event;
-    const description = document.createElement('p');
-    description.className = 'speaking-entry__description';
-    description.textContent = talk.description;
-    details.append(title, event, description);
+    details.append(event);
+    talk.description.forEach((paragraph) => {
+      const description = document.createElement('p');
+      description.className = 'speaking-entry__description';
+      description.textContent = paragraph;
+      details.append(description);
+    });
+
+    if (talk.topics.length) {
+      const topicsLabel = document.createElement('h4');
+      topicsLabel.className = 'speaking-entry__topics-label';
+      topicsLabel.textContent = 'Topics covered';
+      const topics = document.createElement('ul');
+      topics.className = 'speaking-entry__topics';
+      talk.topics.forEach((topic) => {
+        const item = document.createElement('li');
+        item.textContent = topic;
+        topics.append(item);
+      });
+      details.append(topicsLabel, topics);
+    }
 
     if (talk.provisional) {
       const provisional = document.createElement('p');
@@ -948,6 +1052,16 @@ function renderSpeakingList(container, talks) {
       details.append(links);
     }
 
+    if (talk.contactText && talk.contactUrl) {
+      const contact = document.createElement('p');
+      contact.className = 'speaking-entry__contact';
+      const link = document.createElement('a');
+      link.href = talk.contactUrl;
+      link.textContent = talk.contactText;
+      contact.append(link);
+      details.append(contact);
+    }
+
     article.append(date, details);
     fragment.append(article);
   });
@@ -959,42 +1073,46 @@ function renderFeaturedTalk(container, talk) {
   article.className = 'speaking-featured__content';
 
   const label = document.createElement('p');
-  label.className = 'placeholder';
-  label.textContent = talk.provisional ? 'Featured talk · provisional' : 'Featured talk';
+  label.className = 'speaking-featured__metadata';
+  label.textContent =
+    talk.featuredMetadata ||
+    (talk.provisional ? 'Featured talk · provisional' : 'Featured talk');
   const title = document.createElement('h3');
   title.textContent = talk.title;
-  const event = document.createElement('p');
-  event.textContent = talk.date
-    ? `${talk.event} · ${formatPerspectiveDate(talk.date)}`
-    : talk.event;
   const description = document.createElement('p');
-  description.textContent = talk.description;
+  description.textContent = talk.summary;
   const link = document.createElement('a');
   link.href = `speaking.html#${talk.id}`;
-  link.textContent = 'View talk';
-  article.append(label, title, event, description, link);
+  link.textContent = 'View talk →';
+  article.append(title, label, description, link);
   container.replaceChildren(article);
 }
 
 function createSpeakingLinks(talk) {
   const links = document.createElement('div');
   links.className = 'speaking-entry__links';
-  if (talk.recordingUrl) {
-    links.append(createSpeakingResourceLink(talk.recordingUrl, 'Watch recording'));
-  }
-  if (talk.slidesUrl) {
-    links.append(createSpeakingResourceLink(talk.slidesUrl, 'View slides'));
-  }
+  talk.resources.forEach((resource) =>
+    links.append(createSpeakingResourceLink(resource)),
+  );
   return links.childElementCount ? links : null;
 }
 
-function createSpeakingResourceLink(url, label) {
+function createSpeakingResourceLink(resource) {
   const link = document.createElement('a');
-  link.href = url;
-  link.textContent = label;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
+  link.href = resource.url;
+  link.textContent = resource.label;
+  if (resource.download) {
+    link.download = resource.download;
+  }
+  if (new URL(resource.url).origin !== window.location.origin) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
   return link;
+}
+
+function formatSpeakingDate(value) {
+  return /^\d{4}$/.test(value) ? value : formatPerspectiveDate(value);
 }
 
 function showSpeakingMessage(container, message) {

@@ -1,15 +1,38 @@
 {
-  "featured_id": "talk-details-pending",
+  "featured_id": "lessons-from-a-web3-pm",
   "talks": [
     {
-      "id": "talk-details-pending",
-      "title": "Talk details coming soon",
-      "event": "Details to be added",
-      "date": "",
-      "description": "Provisional placeholder — add confirmed talk details when available.",
-      "recording_url": "",
-      "slides_url": "",
-      "provisional": true
+      "id": "lessons-from-a-web3-pm",
+      "title": "Lessons from a Web3 PM",
+      "subtitle": "Bridging blockchain theory and commercial reality",
+      "event": "Indian Institute of Technology Delhi · Guest lecture",
+      "date": "2026",
+      "featured_metadata": "IIT Delhi · Academic Interview · August 2026",
+      "summary": "Bridging blockchain theory and commercial reality: how architectural permanence, security, regulatory constraints and financial risk challenge conventional software delivery practices.",
+      "description": [
+        "An hour-long practitioner lecture for doctoral scholars at IIT Delhi, examining how the realities of delivering commercial blockchain products challenge traditional software engineering and product management heuristics.",
+        "Drawing on my experience managing a real-world asset tokenisation platform, I explored the implications of irreversible deployments, security governance, architectural trade-offs and external dependencies on technical delivery."
+      ],
+      "topics": [
+        "Launching right rather than failing fast",
+        "Measuring delivery success beyond deployment frequency",
+        "Building commercial viability through security and compliance",
+        "Managing external dependencies and parallel engineering workstreams",
+        "Designing for failure in immutable systems"
+      ],
+      "resources": [
+        {
+          "label": "View Deck",
+          "url": "assets/Lessons%20from%20a%20Web3%20PM.pptx",
+          "download": "Lessons from a Web3 PM.pptx"
+        },
+        {
+          "label": "Read related essay",
+          "url": "perspective.html?article=lessons-from-web3-pm"
+        }
+      ],
+      "contact_text": "Got Questions? Let’s talk NatGold.",
+      "contact_url": "mailto:jerlynmanohar@gmail.com?subject=Lessons%20from%20a%20Web3%20PM"
     }
   ]
 }

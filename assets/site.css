@@ -383,9 +383,18 @@ h3 {
   font-size:18px;
   margin:4px 0
 }
+.speaking-featured__metadata {
+  color:var(--text-secondary);
+  font:12px/1.5 'IBM Plex Mono',monospace;
+  margin:0 0 8px
+}
 .speaking-featured p {
   max-width:65ch;
   margin:8px 0
+}
+.speaking-featured a {
+  display:inline-block;
+  margin-top:4px
 }
 .speaking-entry__links {
   display:flex;
@@ -402,8 +411,25 @@ h3 {
   margin:4px 0 0;
   font-size:13px
 }
+.speaking-entry__subtitle {
+  margin:4px 0 0;
+  color:var(--text-secondary)
+}
 .speaking-entry__description {
   margin:10px 0 0
+}
+.speaking-entry__topics-label {
+  font-size:14px;
+  margin:16px 0 6px
+}
+.speaking-entry__topics {
+  color:var(--text-secondary);
+  line-height:1.7;
+  margin:0;
+  padding-left:20px
+}
+.speaking-entry__contact {
+  margin:16px 0 0
 }
 .speaking-entry .placeholder {
   margin:8px 0 0
